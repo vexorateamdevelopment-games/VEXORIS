@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#040608">
+<meta name="referrer" content="no-referrer">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>VEXORIS — Obsidian Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="acct"><div class="box">
+<h3>Profile</h3><p id="acWho"></p><div id="acList"></div>
+<input id="acU" aria-label="Username" placeholder="Username" maxlength="16" autocapitalize="off" autocomplete="username">
+<input id="acP" type="password" aria-label="Password" placeholder="Password" autocomplete="current-password">
+<div class="row"><button data-a="in">Log in</button><button data-a="new">Create account</button></div>
+<div class="row"><button data-a="out" class="in">Log out</button><button data-a="file" class="in">Save to file</button></div>
+<div class="row"><button data-a="load">Load from file</button><button data-a="del">Delete account</button></div>
+<p id="acMsg" role="status"></p><button data-a="close">Close</button>
+<input id="acF" type="file" accept=".json,application/json" hidden>
+</div></div>
+<div id="viewport">
+  <div id="frame">
+    <canvas id="cv" width="1280" height="720"></canvas>
+
+    <div id="hud">
+      <div class="plate p">
+        <div class="namerow"><span class="fname pn">PLAYER</span><span class="ftitle" id="hudTitle">THE EMBERBOUND</span></div>
+        <div class="bar" id="barP"><div class="ghost" id="hpPg"></div><div class="fill" id="hpPf"></div><div class="ticks"></div></div>
+        <div class="stam" id="stamP"><div class="sf" id="stPf"></div></div>
+        <div class="blast" id="blP"><span id="blT">BLAST</span><div class="blbar"><i id="blPf"></i></div></div>
+        <div class="pips" id="pipsP"><div class="pip"></div><div class="pip"></div></div>
+      </div>
+      <div id="timerPlate"><div id="timerV">60</div><small>VERDICT</small></div>
+      <div class="plate e">
+        <div class="namerow"><span class="ftitle">SPARRING PARTNER</span><span class="fname">AI COMPANION</span></div>
+        <div class="bar" id="barE"><div class="ghost" id="hpEg"></div><div class="fill" id="hpEf"></div><div class="ticks"></div></div>
+        <div class="stam" id="stamE"><div class="sf" id="stEf"></div></div>
+        <div class="blast" id="blE"><span>BLAST</span><div class="blbar"><i id="blEf"></i></div></div>
+        <div class="pips" id="pipsE"><div class="pip"></div><div class="pip"></div></div>
+      </div>
+    </div>
+    <div id="comboBox"><span id="comboV">×2</span><small>COMBO</small></div>
+
+    <div id="banner"><div id="bannerText"></div><div id="bannerSub"></div></div>
+    <div id="hintBar">A / D MOVE &nbsp;·&nbsp; W JUMP &nbsp;·&nbsp; J SLASH &nbsp;·&nbsp; K KICK &nbsp;·&nbsp; L GUARD &nbsp;·&nbsp; I DASH &nbsp;·&nbsp; E BLAST &nbsp;·&nbsp; P PAUSE</div>
+
+    <div id="topbar">
+      <button class="icobtn" id="btnAudio" aria-label="Toggle sound">
+        <svg viewBox="0 0 24 24" id="audOn"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+        <svg viewBox="0 0 24 24" id="audOff" style="display:none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+        <span id="audLbl">SOUND ON</span>
+      </button>
+      <button class="icobtn" id="btnPause" aria-label="Pause">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>PAUSE</span>
+      </button>
+    </div>
+
+    <div id="touch">
+      <div id="joy"><div id="joyKnob"></div></div>
+      <button class="tbtn" data-k="w"><svg viewBox="0 0 24 24"><path d="M12 19V6M6 12l6-6 6 6"/></svg><b>JUMP</b></button>
+      <button class="tbtn atk" data-k="k"><svg viewBox="0 0 24 24"><path d="M4 17l6-3 3-8 3 4 4 2"/><circle cx="12" cy="19" r="2"/></svg><b>KICK</b></button>
+      <button class="tbtn" data-k="l"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z"/></svg><b>GUARD</b></button>
+      <button class="tbtn" data-k="i"><svg viewBox="0 0 24 24"><path d="M4 12h12M11 6l6 6-6 6M20 6v12"/></svg><b>DASH</b></button>
+      <button class="tbtn atk" data-k="e"><svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg><b>BLAST</b></button>
+      <button class="tbtn atk" data-k="j"><svg viewBox="0 0 24 24"><path d="M4 20L17 7M17 7l3-3M14 4l6 6M4 20l3-1-2-2-1 3z"/></svg><b>SLASH</b></button>
+    </div>
+
+    <div class="ov on" id="splash"><h1>VEXORA</h1></div>
+    <div class="ov" id="poster">
+      <div id="pTag">SEASON ONE &middot; MOONLIT DOJO</div>
+      <div id="pTitle">VEXORIS</div>
+      <div id="pSub"><span class="pn">PLAYER</span> VERSUS AI COMPANION &middot; THE DUEL BEGINS</div>
+      <div id="pLoad"><div class="prow"><span id="pLd">LOADING</span><b id="pPct">0%</b></div><div id="pBarW"><i id="pBar"></i></div><div id="pTip"></div></div>
+    </div>
+
+    <div class="ov" id="lobby">
+      <div id="lbProf"><div class="lbav"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg></div>
+        <div class="lbpi"><div class="lbn"><span id="lbName">PLAYER</span><em id="lbLv">LV 1</em></div><div class="lbt" id="lbRank">EMBER INITIATE</div>
+        <div class="xpb"><i id="lbXpf"></i></div><div class="xpt" id="lbXpT">0 / 100 XP</div></div></div>
+      <div id="lbMode"><b>DUEL</b><span>MOONLIT DOJO &middot; BEST OF THREE</span></div>
+      <div id="lbStats"></div>
+      <button class="btn ghost" id="btnPrivacy" type="button">PRIVACY &amp; DATA</button>
+      <button class="btn" id="btnCust" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>CUSTOMIZE</button>
+      <div id="lbActions">
+        <button class="btn ghost" id="btnProfile" type="button">PROFILE</button>
+        <button class="btn primary" id="btnStart" type="button">START</button>
+      </div>
+      <div id="cust">
+        <div class="cuh"><div><div class="kicker">CUSTOMIZE</div><h3>YOUR DUELIST</h3></div><button class="btn ghost" id="cuDone" type="button">DONE</button></div>
+        <div id="cuTabs"></div>
+        <div id="cuGrid"></div>
+        <div id="cuInfo"></div>
+      </div>
+    </div>
+
+    <div class="ov" id="menu"><div class="panel"><button class="btn ghost" id="btnBack" type="button">&#9664; LOBBY</button>
+      <div class="kicker">SELECT YOUR DIFFICULTY</div>
+      <h1 class="title">VEXORIS</h1>
+      <div class="subtitle">DUEL</div>
+      <div class="tagline"><span class="pn">PLAYER</span> VERSUS AI COMPANION · BEST OF THREE</div>
+      <div id="diffRow"></div>
+      <button class="btn primary" id="btnFight" type="button">FIGHT</button>
+      <div id="fightSub">PRESS ENTER OR TAP FIGHT</div>
+      <div class="legend">
+        <div class="key"><span class="cap">A</span><span class="cap">D</span>MOVE</div>
+        <div class="key"><span class="cap">W</span>JUMP</div>
+        <div class="key"><span class="cap">J</span>SLASH</div>
+        <div class="key"><span class="cap">K</span>KICK</div>
+        <div class="key"><span class="cap">L</span>GUARD</div>
+        <div class="key"><span class="cap">I</span>DASH</div>
+        <div class="key"><span class="cap">E</span>BLAST</div>
+        <div class="key"><span class="cap">P</span>PAUSE</div>
+      </div>
+      <div class="rule">GUARD cuts slash damage by <b>90%</b>, but <b>KICKS</b> break through. Every strike spends <b>STAMINA</b>. Land hits to charge the <b>BLAST</b>, then unleash it for a sword surge. Tap <b>GUARD</b> right as a hit lands for a <b>PARRY</b>, or <b>DASH</b> through a swing to dodge it.</div>
+    </div></div>
+
+    <div class="ov" id="pauseOv"><div class="panel">
+      <div class="kicker">THE DUEL HOLDS ITS BREATH</div>
+      <h2>PAUSED</h2>
+      <div class="btnrow">
+        <button class="btn primary" id="pResume" type="button">RESUME</button>
+        <button class="btn" id="pRestart" type="button">RESTART MATCH</button>
+        <button class="btn ghost" id="pQuit" type="button">MAIN MENU</button>
+      </div>
+    </div></div>
+
+    <div class="ov" id="endOv"><div class="panel">
+      <div class="kicker">FINAL VERDICT</div>
+      <h2 id="endTitle">VICTORY</h2>
+      <div id="endSub"></div>
+      <div class="ecols">
+        <div class="ecol">
+          <div class="statgrid">
+            <div class="stat"><b id="sHits">0</b><span>HITS LANDED</span></div>
+            <div class="stat"><b id="sCombo">0</b><span>BEST COMBO</span></div>
+            <div class="stat"><b id="sDmg">0</b><span>DAMAGE</span></div>
+            <div class="stat"><b id="sRnd">0</b><span>ROUNDS WON</span></div>
+          </div>
+          <div id="streakLine"></div><div id="endTip"></div>
+        </div>
+        <div class="ecol xpbox">
+          <div class="xph"><span>XP EARNED</span><b id="xpTot">+0</b></div>
+          <div id="xpRows"></div>
+          <div class="xlv"><span id="xpLv">LEVEL 1</span><span id="xpLvUp">LEVEL UP!</span><span id="xpNum"></span></div>
+          <div class="xpb"><i id="xpBarF"></i></div>
+          <div id="xpUnlock"></div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" id="eRematch" type="button">REMATCH</button>
+        <button class="btn ghost" id="eMenu" type="button">RETURN TO LOBBY</button>
+      </div>
+    </div></div>
+
+    <div class="ov" id="privOv"><div class="panel" id="privPanel">
+      <div class="kicker" id="privK">BEFORE YOU PLAY</div>
+      <h2>PRIVACY &amp; PERMISSIONS</h2>
+      <div class="pr"><b>SAVED ON THIS DEVICE</b><span>Your profile name, a scrambled password, XP, level, win streaks, unlocked looks and settings stay in this browser. VEXORIS sends none of it to a server.</span></div>
+      <div class="pr"><b>PERMISSIONS</b><span>No camera, microphone, location or contacts. Sound starts after your first tap. Touch devices may go fullscreen and landscape, and game controllers work if you plug one in.</span></div>
+      <div class="pr"><b>THIRD PARTIES</b><span>Fonts load from Google Fonts, so Google can see your IP address. There are no ads, trackers, purchases or real-money play.</span></div>
+      <div class="pr"><b>FLASHING LIGHTS</b><span>Hits, blasts and knockouts flash the screen. If you are sensitive to flashing lights, switch on the option below.</span></div>
+      <label class="pck"><input type="checkbox" id="privCalm">REDUCE FLASHING AND SCREEN SHAKE</label>
+      <div class="pr"><b>YOUR CONTROL</b><span>Export or delete your account from Profile, or erase everything with the button below. Under 18? Ask a parent or guardian before saving a profile.</span></div>
+      <div class="btnrow" id="privBtns"><button class="btn primary" id="privYes" type="button">ACCEPT &amp; SAVE</button><button class="btn" id="privNo" type="button">PLAY WITHOUT SAVING</button></div>
+      <div class="btnrow" id="privBtns2"><button class="btn ghost" id="privDel" type="button">ERASE ALL MY DATA</button><button class="btn ghost" id="privClose" type="button">CLOSE</button></div>
+    </div></div>
+
+    
+
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
