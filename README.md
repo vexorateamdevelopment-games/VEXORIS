@@ -1,4 +1,4 @@
-# VEXORIS - Obsidian Arena (a VEXORA game)
+# VEXORIS - Obsidian Arena (a VAYNEX game)
 
 A one-versus-one fighting game that runs in the browser. No installs, no servers, no network requests.
 
@@ -31,5 +31,5 @@ Do not use a real password you use elsewhere: it protects the profile on this de
 
 ## Deploy on Vercel
 Import the repository in Vercel, Framework "Other", no build command. `vercel.json` adds the headers.
-If you embed the game in your VEXORA website, change `frame-ancestors 'self'` in `vercel.json` to
-`frame-ancestors 'self' https://YOUR-VEXORA-SITE`, otherwise the frame stays blank.
+If you embed the game in your VAYNEX website, change `frame-ancestors 'self'` in `vercel.json` to
+`frame-ancestors 'self' https://YOUR-VAYNEX-SITE`, otherwise the frame stays blank.
